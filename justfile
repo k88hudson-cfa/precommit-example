@@ -35,9 +35,9 @@ setup-python:
 # Setup python, git hooks, and dependencies
 [group('setup')]
 setup:
-    # Check if uv is installed, install if not
     @which uv >/dev/null 2>&1 || { \
-        error("uv not found. Please visit https://docs.astral.sh/uv/getting-started/installation/ to install uv")
+        @echo "uv not found. Please visit https://docs.astral.sh/uv/getting-started/installation/ to install uv" \
+        exit 1; \
     }
     @just setup-python
     @just install
