@@ -1,0 +1,18 @@
+repos:
+- repo: local
+  hooks:
+  - id: pre-commit
+    name: Run auto-formatting before committing
+    entry: just
+    args: [pre-commit]
+    language: system
+    types: [python]
+    pass_filenames: false
+  - id: pre-push
+    name: Run auto-formatting and tests before pushing
+    entry: just
+    args: [pre-push]
+    language: system
+    types: [python]
+    pass_filenames: false
+    stages: [pre-push]
