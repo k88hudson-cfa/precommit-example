@@ -45,13 +45,29 @@ setup:
 
 # Install git hooks
 [group('setup')]
-hook: install
-    uv run pre-commit install --install-hooks --overwrite
+hook:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    cat > .git/hooks/pre-commit <<'EOF'
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just pre-commit
+    EOF
+
+    cat > .git/hooks/pre-push <<'EOF'
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just pre-push
+    EOF
+
+    chmod +x .git/hooks/pre-commit .git/hooks/pre-push
+
 
 # Uninstall git hooks
 [group('setup')]
-unhook: install
-    uv run pre-commit uninstall
+unhook:
+    rm -f .git/hooks/pre-commit .git/hooks/pre-push
 
 # Called by pre-commit hook
 [group('automation')]
